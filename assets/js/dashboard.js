@@ -1,0 +1,1 @@
+// Dashboard behaviours are initialized by assets/js/app.js.\n

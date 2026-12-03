@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="City commuter bicycle">
+  <rect width="480" height="600" fill="#F5B544"/>
+  <circle cx="110" cy="120" r="64" fill="#FFD23F"/>
+  <ellipse cx="240" cy="474" rx="200" ry="12" fill="#292D29" opacity="0.15"/>
+  <!-- wheels -->
+  <circle cx="130" cy="380" r="86" fill="none" stroke="#174D3A" stroke-width="10"/>
+  <circle cx="350" cy="380" r="86" fill="none" stroke="#174D3A" stroke-width="10"/>
+  <path d="M44 380H216M130 294V466M69 319L191 441M191 319L69 441" stroke="#174D3A" stroke-width="1.5" opacity="0.4"/>
+  <path d="M264 380H436M350 294V466M289 319L411 441M411 319L289 441" stroke="#174D3A" stroke-width="1.5" opacity="0.4"/>
+  <circle cx="130" cy="380" r="9" fill="#174D3A"/>
+  <circle cx="350" cy="380" r="9" fill="#174D3A"/>
+  <!-- frame -->
+  <g stroke="#E2403A" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M130 380 L205 280"/>
+    <path d="M130 380 L235 380"/>
+    <path d="M235 380 L205 280"/>
+    <path d="M205 280 L320 272"/>
+    <path d="M235 380 L320 272"/>
+    <path d="M320 272 L350 380"/>
+  </g>
+  <!-- seat -->
+  <path d="M205 280 L200 250" stroke="#292D29" stroke-width="8" stroke-linecap="round"/>
+  <rect x="172" y="236" width="58" height="14" rx="7" fill="#292D29"/>
+  <!-- handlebar -->
+  <path d="M320 272 L314 238" stroke="#292D29" stroke-width="8" stroke-linecap="round"/>
+  <path d="M292 240 Q318 222 346 240" stroke="#292D29" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- pedal -->
+  <circle cx="235" cy="380" r="16" fill="none" stroke="#292D29" stroke-width="6"/>
+  <rect x="222" y="398" width="26" height="8" rx="4" fill="#292D29"/>
+</svg>

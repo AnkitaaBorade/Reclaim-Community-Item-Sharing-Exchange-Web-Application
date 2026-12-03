@@ -1,0 +1,1 @@
+// AI Studio demo behaviours are initialized by assets/js/app.js.\n

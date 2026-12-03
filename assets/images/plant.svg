@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 600" role="img" aria-label="Monstera plant in a clay pot">
+  <rect width="480" height="600" fill="#B7D9A8"/>
+  <circle cx="390" cy="120" r="70" fill="#CBE5BE"/>
+  <ellipse cx="240" cy="506" rx="130" ry="13" fill="#292D29" opacity="0.15"/>
+  <!-- leaves -->
+  <ellipse cx="240" cy="230" rx="30" ry="96" fill="#174D3A"/>
+  <ellipse cx="180" cy="270" rx="28" ry="80" fill="#2B7A58" transform="rotate(-38 180 270)"/>
+  <ellipse cx="300" cy="270" rx="28" ry="80" fill="#2B7A58" transform="rotate(38 300 270)"/>
+  <ellipse cx="150" cy="345" rx="24" ry="62" fill="#174D3A" transform="rotate(-68 150 345)"/>
+  <ellipse cx="330" cy="345" rx="24" ry="62" fill="#174D3A" transform="rotate(68 330 345)"/>
+  <path d="M240 140V390" stroke="#B7D9A8" stroke-width="3" opacity="0.6"/>
+  <!-- pot -->
+  <path d="M172 410 H308 L294 502 H186 Z" fill="#F47C59"/>
+  <rect x="160" y="388" width="160" height="30" rx="9" fill="#E5694A"/>
+  <rect x="196" y="440" width="88" height="8" rx="4" fill="#F7E8D0" opacity="0.6"/>
+</svg>

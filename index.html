@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reclaim - Give Items a Second Life</title>
+  <meta name="description" content="Reclaim is a marketplace where you can donate, sell, swap or lend the things you no longer use.">
+
+  <!-- Fonts: Plus Jakarta Sans for headings, Inter for body text -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 and Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Our own styles (loaded last so they can override Bootstrap) -->
+  <link href="assets/css/style.css" rel="stylesheet">
+  <link href="assets/css/components.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== TOP NAVIGATION (same on every public page) ===== -->
+  <nav class="navbar navbar-expand-lg site-nav">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <span class="brand-mark"><i class="bi bi-recycle"></i></span>
+        <span class="brand-name">reclaim</span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+              data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-lg-auto mb-3 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="explore.html">Explore</a></li>
+          <li class="nav-item"><a class="nav-link" href="how-it-works.html">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        </ul>
+        <div class="d-flex flex-column flex-lg-row gap-2">
+          <a class="btn btn-outline-forest" href="login.html">Log in</a>
+          <a class="btn btn-reclaim" href="register.html">Join Reclaim</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <!-- decorative shapes -->
+    <span class="hero-shape shape-sage" aria-hidden="true"></span>
+    <span class="hero-shape shape-ring" aria-hidden="true"></span>
+    <span class="hero-shape shape-coral" aria-hidden="true"></span>
+
+    <div class="container">
+      <div class="row align-items-center g-5">
+
+        <!-- Left: headline, search and quick links -->
+        <div class="col-lg-6">
+          <h1 class="hero-title">Give Items a Second Life.</h1>
+          <p class="hero-text">
+            Donate, sell, exchange or lend the things you no longer use.
+            Reclaim helps you find the person who actually needs them.
+          </p>
+
+          <!-- This form opens the Explore page and passes the search word in the address -->
+          <form class="hero-search" action="explore.html" method="get" role="search">
+            <label for="heroSearch" class="visually-hidden">Search items</label>
+            <input id="heroSearch" type="search" name="search" placeholder="Try &quot;bicycle&quot; or &quot;bookshelf&quot;">
+            <button class="btn btn-reclaim" type="submit"><i class="bi bi-search me-1"></i> Search</button>
+          </form>
+
+          <div class="hero-quick">
+            <a class="type-chip chip-donate" href="explore.html?type=donate"><i class="bi bi-gift"></i> Donate</a>
+            <a class="type-chip chip-sell" href="explore.html?type=sell"><i class="bi bi-tag"></i> Sell</a>
+            <a class="type-chip chip-swap" href="explore.html?type=exchange"><i class="bi bi-arrow-left-right"></i> Exchange</a>
+            <a class="type-chip chip-lend" href="explore.html?type=lend"><i class="bi bi-clock-history"></i> Lend</a>
+          </div>
+
+          <p class="hero-note">Free to join. Choose the option that works best for you.</p>
+        </div>
+
+        <!-- Right: collage of item photos with floating stickers -->
+        <div class="col-lg-6">
+          <div class="hero-collage">
+
+            <div class="collage-card collage-1">
+              <img src="assets/images/armchair.svg" alt="Arduino starter kit">
+              <div class="collage-caption"><span>Velvet armchair</span><span class="type-badge badge-swap">Exchange</span></div>
+            </div>
+
+            <div class="collage-card collage-2">
+              <img src="assets/images/bicycle.svg" alt="City commuter bicycle">
+              <div class="collage-caption"><span>City bicycle</span><span class="type-badge badge-lend">Borrow</span></div>
+            </div>
+
+            <div class="collage-card collage-3">
+              <img src="assets/images/camera.svg" alt="Mirrorless camera">
+              <div class="collage-caption"><span>Camera body</span><span class="type-badge badge-sell">Sell</span></div>
+            </div>
+
+            <div class="collage-card collage-4">
+              <img src="assets/images/plant.svg" alt="Monstera plant in a clay pot">
+              <div class="collage-caption"><span>Monstera</span><span class="type-badge badge-donate">Donate</span></div>
+            </div>
+
+            <!-- stickers -->
+            
+            <div class="sticker sticker-free">Free to a good home</div>
+            <div class="sticker sticker-count"><strong>412</strong><span>items rehomed this week</span></div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- ===== FOUR WAYS TO PASS THINGS ON ===== -->
+    <section class="modes section-pad">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8">
+            <h2 class="section-title">Four ways to pass things on</h2>
+            <p class="section-intro mb-0">Pick whatever suits the item. You can use any of them, every time.</p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3 mode-col">
+            <a class="mode-card mode-donate" href="explore.html?type=donate">
+              <span class="mode-icon"><i class="bi bi-gift"></i></span>
+              <h3>Donate</h3>
+              <p>Hand useful things to someone who needs them. Nothing changes hands except the item.</p>
+              <span class="mode-link">Browse donations</span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3 mode-col">
+            <a class="mode-card mode-sell" href="explore.html?type=sell">
+              <span class="mode-icon"><i class="bi bi-tag"></i></span>
+              <h3>Sell</h3>
+              <p>Set your own price and sell to someone nearby. Reclaim suggests a fair range to start from.</p>
+              <span class="mode-link">Browse items for sale</span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3 mode-col">
+            <a class="mode-card mode-swap" href="explore.html?type=exchange">
+              <span class="mode-icon"><i class="bi bi-arrow-left-right"></i></span>
+              <h3>Exchange</h3>
+              <p>Offer an item and find someone interested in a direct one-to-one exchange.</p>
+              <span class="mode-link">Browse exchanges</span>
+            </a>
+          </div>
+          <div class="col-sm-6 col-lg-3 mode-col">
+            <a class="mode-card mode-lend" href="explore.html?type=lend">
+              <span class="mode-icon"><i class="bi bi-clock-history"></i></span>
+              <h3>Lend</h3>
+              <p>Keep ownership and let someone borrow for a few days. Good for tools, cameras and camping gear.</p>
+              <span class="mode-link">Browse lending</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== CATEGORIES ===== -->
+    <section class="categories section-pad">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-lg-8">
+            <h2 class="section-title">Start with what you need</h2>
+            <p class="section-intro mb-0">Eight categories, each one a short walk from something useful.</p>
+          </div>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-4 g-3 g-lg-4">
+          <div class="col"><a class="cat-card cat-sage" href="explore.html?category=furniture"><i class="bi bi-lamp"></i>Furniture<small>Chairs, tables, shelves</small></a></div>
+          <div class="col"><a class="cat-card cat-sun" href="explore.html?category=electronics"><i class="bi bi-phone"></i>Electronics<small>Phones, cameras, audio</small></a></div>
+          <div class="col"><a class="cat-card cat-coral" href="explore.html?category=books"><i class="bi bi-book"></i>Books<small>Novels, textbooks, comics</small></a></div>
+          <div class="col"><a class="cat-card cat-lilac" href="explore.html?category=clothing"><i class="bi bi-handbag"></i>Clothing<small>Jackets, shoes, bags</small></a></div>
+          <div class="col"><a class="cat-card cat-aqua" href="explore.html?category=kitchen"><i class="bi bi-cup-hot"></i>Kitchen<small>Cookware, small appliances</small></a></div>
+          <div class="col"><a class="cat-card cat-peach" href="explore.html?category=sports"><i class="bi bi-bicycle"></i>Sports<small>Bikes, gear, outdoors</small></a></div>
+          <div class="col"><a class="cat-card cat-cream" href="explore.html?category=toys"><i class="bi bi-puzzle"></i>Toys<small>Games, puzzles, kids</small></a></div>
+          <div class="col"><a class="cat-card cat-yellow" href="explore.html?category=garden"><i class="bi bi-flower1"></i>Garden<small>Plants, pots, tools</small></a></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== FRESH LISTINGS ===== -->
+    <section class="fresh section-pad">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+          <div>
+            <h2 class="section-title mb-2">Just listed</h2>
+            <p class="section-intro mb-0">Sample listings for this prototype. Tap a heart to save one.</p>
+          </div>
+          <a class="btn btn-outline-forest" href="explore.html">See all items</a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+
+          <div class="col">
+            <article class="item-card">
+              <a class="item-card-image" href="item-details.html?id=r109" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/hostel-lamp.avif" alt="Hostel study lamp">
+                <span class="type-badge badge-sell">Sell</span>
+              </a>
+              <button class="fav-btn" type="button" data-item-id="r109" aria-label="Save Hostel study lamp to wishlist"><i class="bi bi-heart"></i></button>
+              <div class="item-card-body">
+                <h3 class="item-title"><a class="stretched-link" href="item-details.html?id=r109">Hostel study lamp</a></h3>
+                <p class="item-meta"><span><i class="bi bi-stars"></i>Like New</span><span><i class="bi bi-geo-alt"></i>Pune</span></p>
+                <p class="item-price">Rs. 350</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="item-card">
+              <a class="item-card-image" href="item-details.html?id=r117" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/novels.jpg" alt="Novel collection">
+                <span class="type-badge badge-donate">Donate</span>
+              </a>
+              <button class="fav-btn" type="button" data-item-id="r117" aria-label="Save Novel collection to wishlist"><i class="bi bi-heart"></i></button>
+              <div class="item-card-body">
+                <h3 class="item-title"><a class="stretched-link" href="item-details.html?id=r117">Novel collection</a></h3>
+                <p class="item-meta"><span><i class="bi bi-stars"></i>Good</span><span><i class="bi bi-geo-alt"></i>Chennai</span></p>
+                <p class="item-price">Free</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="item-card">
+              <a class="item-card-image" href="item-details.html?id=r112" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/backpacks.webp" alt="Backpack for school or college">
+                <span class="type-badge badge-donate">Donate</span>
+              </a>
+              <button class="fav-btn" type="button" data-item-id="r112" aria-label="Save Backpack for school or college to wishlist"><i class="bi bi-heart"></i></button>
+              <div class="item-card-body">
+                <h3 class="item-title"><a class="stretched-link" href="item-details.html?id=r112">Backpack for school or college</a></h3>
+                <p class="item-meta"><span><i class="bi bi-stars"></i>Good</span><span><i class="bi bi-geo-alt"></i>Bengaluru</span></p>
+                <p class="item-price">Free</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="item-card">
+              <a class="item-card-image" href="item-details.html?id=r106" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/plant.jpg" alt="Indoor monstera plant">
+                <span class="type-badge badge-donate">Donate</span>
+              </a>
+              <button class="fav-btn" type="button" data-item-id="r106" aria-label="Save Indoor monstera plant to wishlist"><i class="bi bi-heart"></i></button>
+              <div class="item-card-body">
+                <h3 class="item-title"><a class="stretched-link" href="item-details.html?id=r106">Indoor monstera plant</a></h3>
+                <p class="item-meta"><span><i class="bi bi-stars"></i>Good</span><span><i class="bi bi-geo-alt"></i>Mumbai</span></p>
+                <p class="item-price">Free</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="item-card">
+              <a class="item-card-image" href="item-details.html?id=r113" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/digital-multimeter.jpg" alt="Digital multimeter">
+                <span class="type-badge badge-lend">Borrow</span>
+              </a>
+              <button class="fav-btn" type="button" data-item-id="r113" aria-label="Save Digital multimeter to wishlist"><i class="bi bi-heart"></i></button>
+              <div class="item-card-body">
+                <h3 class="item-title"><a class="stretched-link" href="item-details.html?id=r113">Digital multimeter</a></h3>
+                <p class="item-meta"><span><i class="bi bi-stars"></i>Good</span><span><i class="bi bi-geo-alt"></i>Pune</span></p>
+                <p class="item-price">Borrow</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="col">
+            <article class="item-card">
+              <a class="item-card-image" href="item-details.html?id=r103" tabindex="-1" aria-hidden="true">
+                <img src="assets/images/arduino-starter-kit.jpg" alt="Arduino starter kit">
+                <span class="type-badge badge-swap">Exchange</span>
+              </a>
+              <button class="fav-btn" type="button" data-item-id="r103" aria-label="Save Arduino starter kit to wishlist"><i class="bi bi-heart"></i></button>
+              <div class="item-card-body">
+                <h3 class="item-title"><a class="stretched-link" href="item-details.html?id=r103">Arduino starter kit</a></h3>
+                <p class="item-meta"><span><i class="bi bi-stars"></i>Good</span><span><i class="bi bi-geo-alt"></i>Bengaluru</span></p>
+                <p class="item-price">Looking for an accessory kit</p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== AI LISTING STUDIO ===== -->
+    <section class="ai-section section-pad">
+      <div class="container">
+        <div class="row align-items-center g-5">
+
+          <div class="col-lg-6">
+            <h2 class="section-title">Take a photo. Reclaim writes the listing.</h2>
+            <p class="section-intro">
+              Upload a picture and the AI Listing Studio names the item, suggests a category
+              and drafts a description. You edit it before anything goes live.
+            </p>
+
+            <ul class="ai-feature-list">
+              <li>
+                <span class="icon-circle"><i class="bi bi-camera"></i></span>
+                <div><strong>Image recognition</strong>Spots what is in your photo, from the material to the colour.</div>
+              </li>
+              <li>
+                <span class="icon-circle"><i class="bi bi-grid"></i></span>
+                <div><strong>Category suggestions</strong>Puts your item where the right people will look.</div>
+              </li>
+              <li>
+                <span class="icon-circle"><i class="bi bi-pencil"></i></span>
+                <div><strong>Written descriptions</strong>A clear, honest first draft in a few seconds.</div>
+              </li>
+              <li>
+                <span class="icon-circle"><i class="bi bi-stars"></i></span>
+                <div><strong>Recommendations</strong>Shows members items that match what they browse and list.</div>
+              </li>
+            </ul>
+
+            <a class="btn btn-reclaim" href="ai-studio.html">Open the AI Listing Studio</a>
+          </div>
+
+          <!-- A sample result card. The rewrite button below really works (see setupAiDemo in main.js). -->
+          <div class="col-lg-6">
+            <div class="ai-panel">
+              <div class="ai-panel-head">
+                <span>Sample result</span>
+                <span class="type-badge badge-sell">Simulated</span>
+              </div>
+
+              <div class="ai-panel-grid">
+                <img class="ai-thumb" src="assets/images/office-chair.avif" alt="Photo of a mustard armchair">
+                <div>
+                  <p class="ai-label">Found in the photo</p>
+                  <div>
+                    <span class="tag-chip">Armchair</span>
+                    <span class="tag-chip">Velvet</span>
+                    <span class="tag-chip">Mustard yellow</span>
+                    <span class="tag-chip">Wooden legs</span>
+                  </div>
+                  <p class="ai-label mt-2">Suggested category</p>
+                  <p class="fw-semibold mb-0">Furniture, then Seating</p>
+                </div>
+              </div>
+
+              <p class="ai-label mt-4">Draft description</p>
+              <div class="ai-description" id="aiDescription">Mustard yellow velvet armchair with solid wooden legs. Deep seat and a tufted back, very comfortable. Light wear on the left arm. From a smoke-free home.</div>
+
+              <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3">
+                <button class="btn btn-outline-forest btn-sm" type="button" id="aiRewriteBtn"><i class="bi bi-arrow-repeat me-1"></i> Write another version</button>
+              </div>
+              <p class="ai-note">These results are written in advance for this prototype. A real AI model is connected in a later phase.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== COMMUNITY REUSE ===== -->
+    <section class="section-pad" style="background:#F7E8D0;">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-8">
+            <p class="eyebrow">A MORE CIRCULAR COMMUNITY</p>
+            <h2 class="section-title">Useful things deserve another chance.</h2>
+            <p class="section-intro mb-0">Find a new owner for items you no longer need, or discover something useful without always buying new.</p>
+          </div>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-reclaim" href="explore.html">Explore the marketplace</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== IMPACT ===== -->
+    <section class="impact-section section-pad">
+      <div class="container">
+        <p class="impact-sentence">
+          Every reused item gets another chance to be useful — and helps reduce unnecessary waste.
+        </p>
+        <div class="d-flex flex-wrap align-items-center gap-3 mt-4">
+          <a class="btn btn-reclaim" href="impact.html">See the Reclaim Impact Score</a>
+          <span class="small">Reuse starts with one useful item.</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== HOW IT WORKS ===== -->
+    <section class="how-section section-pad">
+      <div class="container">
+        <div class="d-flex flex-wrap align-items-end justify-content-between gap-3 mb-5">
+          <h2 class="section-title mb-0">From cupboard to new home in four steps</h2>
+          <a class="btn btn-outline-forest" href="how-it-works.html">Read the full guide</a>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-sm-6 col-lg-3 step-col">
+            <div class="step-card step-peach">
+              <span class="step-number">1</span>
+              <h3>Photograph it</h3>
+              <p>One clear photo is enough to get started. Add more if you like.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 step-col">
+            <div class="step-card step-aqua">
+              <span class="step-number">2</span>
+              <h3>Check the draft</h3>
+              <p>The AI Listing Studio writes a title, category and description. You change anything you want.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 step-col">
+            <div class="step-card step-sage">
+              <span class="step-number">3</span>
+              <h3>Choose how to pass it on</h3>
+              <p>Donate it, sell it, exchange it or lend it. Requests arrive in your dashboard.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 step-col">
+            <div class="step-card step-lilac">
+              <span class="step-number">4</span>
+              <h3>Hand it over</h3>
+              <p>Agree a time in messages, meet, and mark it done. Your Item Passport records the journey.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== FINAL CALL TO ACTION ===== -->
+    <section class="cta-section section-pad">
+      <span class="cta-shape cta-shape-1" aria-hidden="true"></span>
+      <span class="cta-shape cta-shape-2" aria-hidden="true"></span>
+      <span class="cta-shape cta-shape-3" aria-hidden="true"></span>
+      <div class="container">
+        <h2 class="cta-title">Something in your home deserves a second life.</h2>
+        <p class="section-intro mb-4">Make an account in a minute and list your first item today.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-reclaim btn-lg" href="register.html">Create a free account</a>
+          <a class="btn btn-outline-charcoal btn-lg" href="explore.html">Browse items first</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-5">
+          <a class="d-inline-flex align-items-center gap-2 text-decoration-none mb-3" href="index.html">
+            <span class="brand-mark"><i class="bi bi-recycle"></i></span>
+            <span class="brand-name">reclaim</span>
+          </a>
+          <p class="mb-0" style="max-width: 24rem;">A marketplace for donating, selling, exchanging and lending the things you no longer use.</p>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h3 class="footer-title">Marketplace</h3>
+          <ul class="footer-links">
+            <li><a href="explore.html">Explore all items</a></li>
+            <li><a href="explore.html?type=donate">Donate</a></li>
+            <li><a href="explore.html?type=sell">Sell</a></li>
+            <li><a href="explore.html?type=exchange">Exchange</a></li>
+            <li><a href="explore.html?type=lend">Lend</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-4">
+          <h3 class="footer-title">Reclaim</h3>
+          <ul class="footer-links">
+            <li><a href="how-it-works.html">How it works</a></li>
+            <li><a href="about.html">About Reclaim</a></li>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="register.html">Join Reclaim</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; <span id="year">2026</span> Reclaim. A final-year project prototype.
+      </div>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">reclaim</div>
+  </footer>
+
+
+  <!-- Scripts: Bootstrap first (for the mobile menu), then our own -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>
